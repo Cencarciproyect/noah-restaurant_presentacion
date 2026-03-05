@@ -1,0 +1,1418 @@
+:root {
+    --gold: #c9a227;
+    --gold-light: #f4e5b0;
+    --black: #080808; /* Un negro más profundo y elegante */
+    --dark-gray: #0f0f0f; /* Color de las tarjetas */
+    --border-color: #262626;
+    --white: #f6f5f0; /* Un blanco ligeramente crema, menos agresivo a la vista */
+    --font-main: 'Inter', system-ui, sans-serif;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+/* =========================================
+   EFECTOS PREMIUM "ROBADOS" DE LA OTRA WEB
+   ========================================= */
+
+/* 1. Scrollbar Personalizado y Elegante */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+}
+
+/* 2. Texto con Gradiente Dorado (Efecto Metalizado) */
+.text-gold-gradient {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+/* 3. Pulso para el botón de WhatsApp */
+@keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    50% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+}
+.whatsapp-pulse {
+    animation: pulse-green 2s infinite;
+}
+
+/* Rediseño sutil de las tarjetas para que coincidan con el otro diseño */
+.menu-item, .exp-card, .review-card, .res-container {
+    background: var(--dark-gray);
+    border: 1px solid var(--border-color); /* Borde sutil que le da un toque de app moderna */
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Botones */
+.btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.btn-gold:hover { background: #b5952f; transform: translateY(-2px); }
+
+/* =========================================
+   HERO SECTION (DISEÑO PREMIUM REACT)
+   ========================================= */
+.premium-hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* El degradado oscuro (Negro 70% arriba, 50% centro, 90% abajo) */
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.9) 100%);
+}
+
+.hero-content-premium {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+/* Animaciones de entrada de los textos */
+.hero-overline {
+    color: var(--gold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5em; /* Ese espacio gigante entre letras */
+    display: block;
+    margin-bottom: 24px;
+    animation: fadeInDown 1.2s ease forwards;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); /* Se adapta al tamaño de la pantalla */
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    animation: fadeInUp 1s ease forwards 0.5s;
+    opacity: 0;
+}
+
+.hero-title .font-medium {
+    font-weight: 500;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease forwards 0.8s;
+    opacity: 0;
+}
+
+/* Contenedor de los 3 botones */
+.hero-buttons-premium {
+    display: flex;
+    flex-direction: column; /* En celulares se apilan */
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInUp 1s ease forwards 1.1s;
+    opacity: 0;
+}
+
+@media (min-width: 768px) {
+    .hero-buttons-premium {
+        flex-direction: row; /* En PC se ponen lado a lado */
+    }
+}
+
+/* Botón 1: Contorno Dorado */
+.btn-hero-outline-gold {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    padding: 16px 32px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    width: 100%;
+}
+@media (min-width: 768px) { .btn-hero-outline-gold { width: auto; } }
+
+.btn-hero-outline-gold:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* Botón 2: Dorado Sólido */
+.btn-hero-solid-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 32px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    font-weight: 600;
+    width: 100%;
+}
+@media (min-width: 768px) { .btn-hero-solid-gold { width: auto; } }
+
+.btn-hero-solid-gold:hover {
+    background: #d4af37;
+}
+
+/* Botón 3: Contorno Blanco */
+.btn-hero-outline-white {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    background: transparent;
+    padding: 16px 32px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    width: 100%;
+}
+@media (min-width: 768px) { .btn-hero-outline-white { width: auto; } }
+
+.btn-hero-outline-white:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Indicador de flecha rebotando abajo */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: fadeIn 1s ease forwards 1.5s;
+    opacity: 0;
+}
+
+.scroll-indicator a {
+    color: var(--gold);
+    font-size: 2rem;
+    text-decoration: none;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+/* Animaciones personalizadas */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); letter-spacing: 0.3em; }
+    to { opacity: 1; transform: translateY(0); letter-spacing: 0.5em; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+/* Menú Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 40px 10%;
+}
+.menu-item {
+    background: var(--dark-gray);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+.menu-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1); }
+.menu-img { width: 100%; height: 200px; object-fit: cover; }
+.menu-info { padding: 1.5rem; }
+.menu-price { color: var(--gold); font-size: 1.2rem; font-weight: bold; }
+/* Secciones Generales */
+section { padding: 80px 10%; }
+h2 { text-align: center; color: var(--gold); font-size: 2.5rem; margin-bottom: 40px; }
+
+/* =========================================
+   LA EXPERIENCIA (DISEÑO PREMIUM REACT)
+   ========================================= */
+.premium-experience {
+    background-color: #000000; /* Fondo negro profundo como en la foto */
+    padding: 100px 10%;
+}
+
+/* Línea dorada debajo de los títulos */
+.header-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 20px auto 0;
+}
+
+.exp-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.exp-card-premium {
+    /* Fondo con un degradado súper sutil de gris oscuro a transparente */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.04), transparent);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 40px 30px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Todo alineado a la izquierda */
+}
+
+.exp-card-premium:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201, 162, 39, 0.3); /* El borde brilla en dorado */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(201, 162, 39, 0.02));
+}
+
+.exp-icon {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(201, 162, 39, 0.1); /* Círculo dorado transparente */
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease;
+}
+
+.exp-card-premium:hover .exp-icon {
+    transform: scale(1.1) rotate(5deg); /* Pequeña animación al pasar el ratón */
+}
+
+.exp-card-premium h3 {
+    color: var(--white);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.exp-card-premium p {
+    color: rgba(255, 255, 255, 0.6); /* Texto en gris para que resalte el título */
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Galería Masonry */
+.gallery-section { background: var(--dark-gray); }
+.masonry-grid { column-count: 3; column-gap: 15px; }
+.masonry-item { width: 100%; border-radius: 8px; margin-bottom: 15px; transition: var(--transition); cursor: pointer; }
+.masonry-item:hover { transform: scale(1.02); filter: brightness(1.2); }
+@media (max-width: 768px) { .masonry-grid { column-count: 2; } }
+@media (max-width: 480px) { .masonry-grid { column-count: 1; } }
+
+/* =========================================
+   RESEÑAS / TESTIMONIOS (DISEÑO PREMIUM REACT)
+   ========================================= */
+.reviews-section {
+    background: linear-gradient(to bottom, #0a0a0a, #000000);
+    padding: 80px 10%;
+}
+
+.overall-rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    margin-top: -15px;
+}
+
+.overall-rating .stars i {
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.rating-number {
+    color: var(--white);
+    font-size: 1.1rem;
+}
+
+.rating-count {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.review-card {
+    /* Simula el bg-gradient-to-b from-white/5 to-transparent */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(201, 162, 39, 0.4); /* Borde dorado al pasar el mouse */
+}
+
+.stars-small {
+    margin-bottom: 16px;
+}
+
+.stars-small i {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-right: 2px;
+}
+
+.stars-small i.far {
+    color: rgba(255, 255, 255, 0.2); /* Estrella vacía */
+}
+
+.review-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex-grow: 1; /* Empuja el autor hacia abajo para alinear todas las tarjetas */
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(201, 162, 39, 0.3); /* Borde dorado transparente */
+}
+
+.author-info h4 {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.author-info span {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   UBICACIÓN (DISEÑO PREMIUM REACT)
+   ========================================= */
+.premium-location {
+    background-color: var(--black);
+    padding: 80px 10%;
+}
+
+.location-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Columna Izquierda: Información */
+.location-details {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-circle {
+    width: 45px;
+    height: 45px;
+    background-color: rgba(201, 162, 39, 0.1); /* Fondo dorado muy transparente */
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+.info-text p {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Botón Sólido Dorado */
+.btn-solid-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--gold);
+    color: var(--black);
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    width: fit-content;
+    transition: all 0.3s ease;
+}
+
+.btn-solid-gold:hover {
+    background-color: #d4af37;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(201, 162, 39, 0.2);
+}
+
+/* Columna Derecha: Mapa Oscuro */
+.location-map {
+    flex: 1.5;
+    min-width: 350px;
+    height: 400px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Truco de CSS para hacer el mapa de Google oscuro y en escala de grises */
+.location-map iframe {
+    filter: grayscale(100%) invert(92%) contrast(83%);
+    width: 100%;
+    height: 100%;
+}
+
+/* Pin azul en el centro para imitar el diseño original */
+.custom-map-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    color: #3b82f6; /* Azul brillante como en la foto */
+    font-size: 40px;
+    pointer-events: none; /* Para no interferir al mover el mapa */
+    filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.5));
+}
+
+/* =========================================
+   FOOTER (DISEÑO PREMIUM REACT)
+   ========================================= */
+.premium-footer {
+    background-color: #000000;
+    padding: 80px 10% 30px 10%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Línea sutil arriba del footer */
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* Textos Generales del Footer */
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.5); /* Texto grisáceo premium */
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 15px;
+    max-width: 300px;
+}
+
+.footer-schedule h4, .footer-socials h4 {
+    color: var(--white);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+ 
+.footer-schedule ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-schedule li {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.footer-schedule li.closed-day {
+    color: var(--gold); /* Destaca en dorado */
+}
+
+/* Íconos de Redes Sociales */
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: rgba(255, 255, 255, 0.05); /* Círculo gris oscuro */
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.social-icons a:hover {
+    background-color: rgba(201, 162, 39, 0.2); /* Fondo dorado al pasar el mouse */
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+/* Barra Inferior (Derechos y Enlaces) */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea divisoria */
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+/* Formulario Reservas */
+.res-container { max-width: 600px; margin: 0 auto; background: var(--dark-gray); padding: 40px; border-radius: 8px; }
+#res-form input { width: 100%; padding: 12px; margin-bottom: 20px; background: var(--black); border: 1px solid #333; color: var(--white); border-radius: 4px; }
+#res-form input:focus { outline: none; border-color: var(--gold); }
+.w-100 { width: 100%; }
+.btn-outline { border: 2px solid var(--gold); color: var(--gold); background: transparent; padding: 12px 24px; text-decoration: none; border-radius: 4px; display: inline-block; transition: var(--transition); }
+.btn-outline:hover { background: var(--gold); color: var(--black); }
+
+/* WhatsApp Flotante */
+.float-wa { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 100; transition: var(--transition); }
+.float-wa:hover { transform: scale(1.1); }
+
+/* =========================================
+   HEADER CENTRADO PREMIUM
+   ========================================= */
+.premium-header {
+    position: fixed; top: 0; left: 0; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-spacer { flex: 1; } /* Empuja el logo al centro */
+
+.logo-container {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-main { color: var(--gold); font-size: 1.6rem; letter-spacing: 6px; font-weight: 300; }
+.logo-sub { color: rgba(255, 255, 255, 0.4); font-size: 0.75rem; letter-spacing: 2px; }
+
+.header-nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; transition: color 0.3s; }
+.nav-link:hover { color: var(--gold); }
+
+.nav-icon { color: rgba(255, 255, 255, 0.7); font-size: 1.5rem; transition: color 0.3s; }
+.nav-icon:hover { color: var(--gold); transform: scale(1.1); }
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link { 
+    color: rgba(255, 255, 255, 0.7); 
+    text-decoration: none; 
+    font-size: 0.85rem; 
+    letter-spacing: 2px; 
+    transition: color 0.3s; 
+}
+
+.nav-link:hover { 
+    color: var(--gold); 
+}
+
+/* El estilo elegante para tu icono de Admin/Meseros */
+.nav-icon { 
+    color: rgba(255, 255, 255, 0.7); 
+    font-size: 1.4rem; 
+    transition: all 0.3s ease; 
+    display: flex;
+    align-items: center;
+}
+
+.nav-icon:hover { 
+    color: var(--gold); 
+    transform: scale(1.1); 
+}
+
+/* =========================================
+   FILTROS DEL MENÚ (Botones)
+   ========================================= */
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid #333;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+/* =========================================
+   TÍTULOS DE SECCIÓN (Estilo Noah Premium)
+   ========================================= */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-overline {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--white);
+    font-weight: 300; /* Letra fina */
+}
+.section-header h2 strong {
+    font-weight: 700; /* Letra gruesa para contraste */
+}
+
+/* =========================================
+   FILTROS DEL MENÚ (Botones Píldora)
+   ========================================= */
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+.filter-btn {
+    background: #1a1a1a; /* Fondo oscuro */
+    color: #a3a3a3; /* Texto gris */
+    border: none;
+    padding: 8px 24px;
+    border-radius: 30px; /* Forma de píldora */
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.filter-btn:hover {
+    background: #2a2a2a;
+    color: var(--white);
+}
+.filter-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+}
+
+/* =========================================
+   TARJETAS DEL MENÚ EXACTAS
+   ========================================= */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+.menu-item {
+    background: #111111;
+    border-radius: 16px; /* Bordes bien redondeados */
+    overflow: hidden;
+    border: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+.menu-item:hover {
+    transform: translateY(-8px);
+    border-color: #333;
+}
+.menu-img-container {
+    height: 220px;
+    overflow: hidden;
+}
+.menu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.menu-item:hover .menu-img {
+    transform: scale(1.08); /* Zoom suave al pasar el mouse */
+}
+.menu-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.menu-category {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+.menu-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: var(--white);
+}
+.menu-info p {
+    color: #888;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+.menu-price {
+    color: var(--gold);
+    font-size: 1.3rem;
+    align-self: flex-end; /* Lo tira a la derecha */
+    margin-top: auto; /* Lo empuja hacia abajo */
+    font-weight: 500;
+} 
+/* =========================================
+   GALERÍA MASONRY Y LIGHTBOX
+   ========================================= */
+.gallery-section { padding: 80px 10%; background: var(--black); }
+.masonry-grid { column-count: 3; column-gap: 1.5rem; }
+@media (max-width: 1024px) { .masonry-grid { column-count: 2; } }
+@media (max-width: 640px) { .masonry-grid { column-count: 1; } }
+
+.masonry-item { 
+    position: relative; 
+    margin-bottom: 1.5rem; 
+    break-inside: avoid; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    cursor: pointer; 
+}
+.masonry-img { 
+    width: 100%; 
+    display: block; 
+    transition: transform 0.7s ease; 
+}
+.masonry-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.plus-btn {
+    width: 48px;
+    height: 48px;
+    background: var(--gold);
+    color: var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s ease;
+}
+
+/* Efectos Hover */
+.masonry-item:hover .masonry-img { transform: scale(1.1); }
+.masonry-item:hover .masonry-overlay { background: rgba(0, 0, 0, 0.4); }
+.masonry-item:hover .plus-btn { opacity: 1; transform: scale(1); }
+
+/* Ventana Lightbox */
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+}
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 8px;
+    animation: zoomIn 0.3s ease;
+}
+.close-lightbox {
+    position: absolute;
+    top: 20px; right: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 50px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.close-lightbox:hover { color: var(--gold); }
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* =========================================
+   SISTEMA DE PESTAÑAS Y NUEVAS SECCIONES
+   ========================================= */
+
+/* Paneles (Ocultar y Mostrar) */
+.panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+.panel.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajustes para Reseñas */
+.review-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(201, 162, 39, 0.3);
+}
+.review-stars {
+    color: var(--gold);
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+/* Cuadrícula de la Galería Admin */
+.admin-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+.admin-gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1; /* Cuadrado perfecto */
+    border: 1px solid var(--border-color);
+}
+.admin-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s ease;
+}
+.admin-gallery-item:hover img {
+    opacity: 0.5;
+}
+.btn-delete-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.8);
+    color: var(--danger);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+}
+.admin-gallery-item:hover .btn-delete-img {
+    opacity: 1;
+}
+/* =========================================
+   MODAL PÚBLICO (FOTOS DE CLIENTES)
+   ========================================= */
+.modal-overlay.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 3000;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.client-photo-modal {
+    background: #111;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.client-photo-modal h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.modal-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.form-control-public {
+    width: 100%; padding: 12px; margin-bottom: 20px;
+    background: #000; border: 1px solid #333; color: white;
+    border-radius: 6px; box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-control-public:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.modal-actions-public {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-cancel-public {
+    flex: 1; padding: 12px; background: transparent; color: white;
+    border: 1px solid #555; border-radius: 6px; cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cancel-public:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-submit-public {
+    flex: 1; padding: 12px; background: var(--gold); color: black;
+    border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit-public:hover {
+    background: #d4af37;
+    transform: translateY(-2px);
+}
+/* =========================================
+   MODERACIÓN DE GALERÍA (ADMIN)
+   ========================================= */
+.title-pending {
+    color: var(--danger);
+}
+
+.grid-pending-wrapper {
+    margin-bottom: 40px;
+}
+
+.admin-gallery-item.pending {
+    border-color: var(--danger);
+}
+
+.moderation-actions {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.btn-approve, .btn-reject {
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-approve {
+    background: #2ecc71;
+}
+
+.btn-approve:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+}
+
+.btn-reject {
+    background: var(--danger);
+}
+
+.btn-reject:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   FIX: ICONOS DE FECHA Y HORA (MODO OSCURO)
+   ========================================= */
+input[type="date"],
+input[type="time"] {
+    /* Le dice al navegador que la web es oscura, así usa su tema claro para iconos */
+    color-scheme: dark; 
+}
+
+/* Fuerza a que el icono se invierta (de negro a blanco) en navegadores rebeldes */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* =========================================
+   ESTILOS MEJORADOS GALERÍA PÚBLICA
+   ========================================= */
+
+/* Forzamos que el grid tenga columnas uniformes */
+.masonry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Columnas de mín 280px */
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* Arreglamos el contenedor de cada foto */
+.masonry-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1; /* Forzamos que sean CUADRADAS, muy elegante */
+    border: 1px solid #222;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.masonry-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(201, 162, 39, 0.2); /* Sombra dorada suave */
+}
+
+/* El truco mágico: object-fit cover */
+.masonry-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la foto para que llene el cuadrado sin deformarse */
+    display: block;
+}
+
+/* Estilos para el texto del comentario debajo de la foto */
+.galeria-info-public {
+    padding: 15px;
+    background: #111;
+    border-top: 1px solid #222;
+}
+
+.galeria-comentario-public {
+    color: #eee;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 300;
+}
+
+/* =========================================
+   LOGO DE NOAH EN CABECERA (AÚN MÁS GRANDE)
+   ========================================= */
+
+/* 1. Cabecera más alta para que quepa el logo grande */
+.premium-header {
+    height: 140px; /* Subimos de 100px a 140px */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 5%;
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid #222;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.premium-header .logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+}
+
+/* 2. El tamaño del logo aumentado al máximo */
+.premium-header .logo-container img {
+    height: 115px; /* ¡Subimos de 75px a 115px! */
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* 3. Ajuste para que el video principal baje y no quede tapado */
+.premium-hero {
+    padding-top: 140px; /* Tiene que ser igual a la altura del header (140px) */
+}
+
+/* =========================================
+   ARREGLO DE ALINEACIÓN DEL MENÚ DERECHO
+   ========================================= */
+
+/* 1. Contenedor de navegación (Derecha) */
+.header-nav {
+    display: flex;
+    align-items: center; /* ¡LA CLAVE! Centra verticalmente en los 140px del header */
+    gap: 30px; /* Espacio entre "RESERVAR" y el ícono */
+    height: 100%; /* Ocupa todo el alto del header para permitir el centrado */
+}
+
+/* 2. Estilo de los enlaces (RESERVAR) */
+.nav-link {
+    text-decoration: none;
+    color: white; /* Letras blancas para el fondo oscuro */
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #c9a227; /* Dorando al pasar el mouse */
+}
+
+/* 3. Estilo del ícono de usuario */
+.nav-icon {
+    color: white; /* Ícono blanco */
+    font-size: 1.6rem; /* Lo agrandamos un poco para que sea visible */
+    text-decoration: none;
+    transition: 0.3s;
+    display: flex; /* Ayuda a que el ícono esté centrado en su propio espacio */
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon:hover {
+    color: #c9a227; /* Dorado al pasar el mouse */
+    transform: scale(1.1); /* Mini efecto de agrandado */
+}
+
+/* =========================================
+   MENÚ COLAPSABLE Y BOTÓN (EFECTO CORTINA)
+   ========================================= */
+
+.menu-wrapper {
+    position: relative;
+    transition: max-height 0.8s ease-in-out;
+}
+
+/* Estado cerrado: Altura máxima de 850px (Aprox 2 filas) */
+.menu-wrapper.collapsed {
+    max-height: 850px; 
+    overflow: hidden;
+}
+
+/* La sombra que difumina los platos de abajo */
+.menu-wrapper.collapsed .menu-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,1));
+    pointer-events: none;
+    display: block;
+}
+
+/* Ocultar la sombra cuando el menú está abierto */
+.menu-wrapper .menu-fade {
+    display: none;
+}
+
+/* Estilo del botón dorado */
+.btn-outline-gold {
+    padding: 15px 40px;
+    background: transparent;
+    color: #c9a227;
+    border: 2px solid #c9a227;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: rgba(201, 162, 39, 0.1);
+    transform: translateY(-2px);
+}

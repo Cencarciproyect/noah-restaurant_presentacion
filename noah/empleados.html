@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Meseros - Noah</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/empleados.css">
+</head>
+<body>
+
+    <div class="emp-container">
+        <header class="emp-header">
+            <h1>Portal de <strong>Meseros</strong></h1>
+            <a href="index.html" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</a>
+        </header>
+        <div style="margin-bottom: 30px;">
+            <input type="text" id="buscador-reservas" placeholder="🔍 Buscar reserva por nombre o teléfono..." style="width: 100%; padding: 15px; background: #111; border: 1px solid #c9a227; color: white; border-radius: 8px; font-size: 1.1rem; box-sizing: border-box; outline: none;">
+        </div>
+
+        <div class="status-section">
+            <h2 class="status-title text-warning"><i class="fas fa-clock"></i> Pendientes (Esperando)</h2>
+            <div class="res-grid" id="grid-pendientes">
+                <p class="empty-msg">Cargando...</p>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <h2 class="status-title text-success"><i class="fas fa-check-circle"></i> En Mesa (Completadas)</h2>
+            <div class="res-grid" id="grid-completadas">
+                <p class="empty-msg">Cargando...</p>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <h2 class="status-title text-danger"><i class="fas fa-times-circle"></i> Canceladas</h2>
+            <div class="res-grid" id="grid-canceladas">
+                <p class="empty-msg">Cargando...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/empleados.js"></script>
+</body>
+</html>

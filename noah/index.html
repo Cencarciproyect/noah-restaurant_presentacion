@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Noah Restaurant - Experiencias gastronómicas únicas. Fusión de sabores en un ambiente exclusivo.">
+    <title>Noah Restaurant</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+            opacity: 0.8;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover,
+        input[type="time"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+    </div>
+
+<header class="premium-header">
+        <div class="logo-container">
+            <img src="img/logo.webp" alt="Noah Restaurant & Lounge">
+        </div>  
+
+        <nav class="header-nav">
+            <a href="#nosotros" class="nav-link">NOSOTROS</a>
+            <a href="#reservas" class="nav-link">RESERVAR</a>
+            <a href="login.html" class="nav-icon" title="Portal de Empleados">
+                <i class="far fa-user-circle"></i>
+            </a>
+        </nav>
+    </header>
+
+    <section id="hero" class="premium-hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-elegant-restaurant-with-dim-light-4821-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div class="hero-content-premium">
+            <span class="hero-overline">NOAH RESTAURANT & LOUNGE</span>
+            
+            <h1 class="hero-title">
+                Experiencias<br>
+                <span class="text-gold-gradient font-medium">Gastronómicas Únicas</span>
+            </h1>
+            
+            <p class="hero-subtitle">Donde la alta cocina se encuentra con la innovación</p>
+
+            <div class="hero-buttons-premium">
+                <a href="#menu" class="btn-hero-outline-gold">VER MENÚ</a>
+                <a href="#reservas" class="btn-hero-solid-gold">RESERVAR MESA</a>
+                <a href="https://wa.me/18292577638?text=Hola,%20quiero%20hacer%20un%20pedido" target="_blank" class="btn-hero-outline-white">ORDENAR POR WHATSAPP</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <a href="#experiencia"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+<section id="nosotros" style="padding: 100px 5%; background: #050505;">
+        <div style="display: flex; flex-wrap: wrap; gap: 50px; align-items: center; max-width: 1200px; margin: 0 auto;">
+            
+            <div style="flex: 1; min-width: 300px;">
+                <img src="img/imagenNosotros.png" alt="Chef preparando plato" style="width: 100%; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); object-fit: cover;">
+            </div>
+
+            <div style="flex: 1; min-width: 300px;">
+                <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                    <span class="section-overline">Nuestra Historia</span>
+                    <h2>Sobre <strong class="text-gold-gradient">Nosotros</strong></h2>
+                </div>
+                
+                <p style="color: #aaa; line-height: 1.8; margin-bottom: 20px; font-size: 1rem; text-align: justify;">
+                    El Grupo Noah es una renombrada cadena de restaurantes fundada en septiembre de 2007 por Klaas Portela en Bávaro. La pasión del propietario por la cocina y su notable visión empresarial condujeron al establecimiento de un restaurante de alta gama que atendía a los paladares más exigentes. Con el tiempo, este concepto se ha diversificado, y el Grupo Noah se ha convertido ahora en una familia de restaurantes, cada uno con una propuesta culinaria única bajo el mismo paraguas.
+                </p>
+                
+                <p style="color: #aaa; line-height: 1.8; margin-bottom: 20px; font-size: 1rem; text-align: justify;">
+                    Algunos de los restaurantes que forman parte del Grupo Noah son Noah Restaurant & Lounge, que está presente tanto en Bávaro como en Santiago de Los Caballeros. En Santiago, el grupo también cuenta con KGB Bistro, La Taberna De Pepe y La Trattoria de Claudio. La última incorporación al grupo es La Bruja Chupadora en Bávaro.
+                </p>
+                
+                <p style="color: #aaa; line-height: 1.8; font-size: 1rem; text-align: justify;">
+                    El Grupo Noah ofrece una amplia gama de cocinas, desde la italiana artesanal hasta la cocina de fusión. Siguen evolucionando con diferentes propuestas, como La Barra de Sabores del Mundo, donde los clientes pueden disfrutar de una deliciosa selección de aperitivos, ensaladas y sushi. La frescura de sus ingredientes y la mezcla de tradiciones culinarias de todo el mundo no dejan de sorprender a los paladares de los clientes y les dejan con ganas de más.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section"> 
+        <div class="section-header">
+            <span class="section-overline">Nuestra Carta</span>
+            <h2>El <strong class="text-gold-gradient">Menú</strong></h2>
+        </div>
+        <div class="menu-filters" id="contenedor-filtros"></div>
+        
+        <div id="menu-wrapper" class="menu-wrapper collapsed">
+            <div class="menu-grid" id="menu-grid"></div>
+            <div class="menu-fade"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; margin-bottom: 20px;">
+            <button id="btn-toggle-menu" class="btn-outline-gold" onclick="toggleMenu()">VER MENÚ COMPLETO</button>
+        </div>
+    </section>
+
+    <section id="reservas" class="reservation-section" style="padding: 80px 10%; background: #0a0a0a;">
+        <div class="res-container" style="max-width: 600px; margin: 0 auto; background: #111; padding: 40px; border-radius: 12px; border: 1px solid #222;">
+            <div class="section-header">
+                <span class="section-overline">Tu Mesa</span>
+                <h2>Haz una <strong class="text-gold-gradient">Reserva</strong></h2>
+            </div>
+            
+            <form id="res-form" class="reservation-form">
+              <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <input type="text" id="res-name" placeholder="Tu Nombre" required style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">
+                <input type="tel" id="res-phone" placeholder="Tu Teléfono" required style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">
+            </div>
+            
+                <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                    <input type="date" id="res-date" required style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; color-scheme: dark;">
+                    <input type="time" id="res-time" required style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; color-scheme: dark;">
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <input type="number" id="res-people" placeholder="Personas (Ej: 2)" min="1" required style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">
+                    
+                    <select id="res-zona" required style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">
+                        <option value="" disabled selected style="color: black;">Elige Zona...</option>
+                        <option value="salon" style="color: black;">Salón Principal</option>
+                        <option value="terraza" style="color: black;">Terraza (Aire Libre)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-hero-solid-gold" style="width: 100%;">RESERVAR AHORA</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="experiencia" class="premium-experience">
+        <div class="section-header">
+            <span class="section-overline">Descubre</span>
+            <h2>La Experiencia <strong class="text-gold-gradient">Noah</strong></h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="exp-grid-premium">
+            <div class="exp-card-premium">
+                <div class="exp-icon">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <h3>Ambiente Elegante</h3>
+                <p>Un espacio sofisticado donde cada detalle está pensado para crear momentos inolvidables.</p>
+            </div>
+
+            <div class="exp-card-premium">
+                <div class="exp-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Cocina Fusión</h3>
+                <p>La perfecta combinación de técnicas internacionales con los mejores ingredientes locales.</p>
+            </div>
+
+            <div class="exp-card-premium">
+                <div class="exp-icon">
+                    <i class="fas fa-wine-glass-alt"></i>
+                </div>
+                <h3>Cócteles Premium</h3>
+                <p>Creaciones exclusivas de nuestro bar que complementan cada experiencia culinaria.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="gallery-section">
+        <div class="section-header">
+            <span class="section-overline">Momentos</span>
+            <h2>Nuestra <strong class="text-gold-gradient">Galería</strong></h2>
+            <button onclick="abrirModalClienteFoto()" class="btn-hero-outline-gold" style="margin-top: 20px; font-size: 0.8rem; padding: 10px 20px;">
+                <i class="fas fa-camera"></i> COMPARTIR MI FOTO
+            </button>
+        </div>
+        
+        <div class="masonry-grid">
+            </div>
+    </section>
+
+    <div id="lightbox" class="lightbox-modal">
+        <span class="close-lightbox" onclick="cerrarLightbox()">×</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <section class="reviews-section">
+        <div class="section-header">
+            <span class="section-overline">Testimonios</span>
+            <h2>Lo que dicen nuestros <strong class="text-gold-gradient">Clientes</strong></h2>
+            <button onclick="abrirModalClienteResena()" class="btn-hero-outline-gold" style="margin-top: 20px; font-size: 0.8rem; padding: 10px 20px;">
+                <i class="fas fa-star"></i> DEJAR MI RESEÑA
+            </button>
+        </div>
+
+        <div class="overall-rating" style="display: none;"></div>
+        <div class="reviews-grid"></div>
+    </section>
+
+    <section id="ubicacion" class="premium-location">
+        <div class="section-header">
+            <span class="section-overline">Encuéntranos</span>
+            <h2>Nuestra <strong class="text-gold-gradient">Ubicación</strong></h2>
+        </div>
+
+        <div class="location-grid">
+            <div class="location-details">
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <span class="info-label">Dirección</span>
+                        <p>C. del Sol</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <span class="info-label">Teléfono</span>
+                        <p>+1 829-257-7638</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="far fa-envelope"></i>
+                    </div>
+                    <div class="info-text">
+                        <span class="info-label">Email</span>
+                        <p>reservas@noahrestaurant.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div class="info-text">
+                        <span class="info-label">Horario</span>
+                        <p>Mar-Dom: 12:00 - 23:00</p>
+                    </div>
+                </div>
+
+                <a href="#" class="btn-solid-gold">
+                    <i class="fas fa-location-arrow" style="margin-right: 8px;"></i> CÓMO LLEGAR
+                </a>
+            </div>
+
+         <div class="location-map">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Noah%20Restaurant,%20Santiago%20de%20los%20Caballeros&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" height="100%" style="border:0; border-radius: 12px;" 
+                    allowfullscreen="" loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                
+                </div>
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="premium-footer">
+      <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="img/logo.webp" alt="Noah Restaurant & Lounge" style="height: 50px; margin-bottom: 15px; width: auto; object-fit: contain;">
+                <p>Experiencias gastronómicas únicas donde la alta cocina se encuentra con la innovación.</p>
+            </div>
+
+            <div class="footer-schedule">
+                <h4>HORARIO</h4>
+                <ul>
+                    <li>Martes - Jueves: 12:00 - 22:00</li>
+                    <li>Viernes - Sábado: 12:00 - 23:00</li>
+                    <li>Domingo: 12:00 - 21:00</li>
+                    <li class="closed-day">Lunes: Cerrado</li>
+                </ul>
+            </div>
+
+            <div class="footer-socials">
+                <h4>SÍGUENOS</h4>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/noahrestaurant/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/NoahSantiago/?locale=es_LA"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="far fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Noah Restaurant. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/18292577638" class="float-wa whatsapp-pulse" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="modal-overlay hidden" id="modal-cliente-foto">
+        <div class="modal-content client-photo-modal" style="max-width: 500px;">
+            <h3 class="text-gold-gradient">Comparte tu momento Noah</h3>
+            <p class="modal-subtitle">Tu foto y comentario serán revisados antes de publicarse.</p>
+            
+            <form id="form-cliente-foto">
+                <div class="form-group-public" style="margin-bottom: 15px;">
+                    <label style="color: #aaa; display: block; margin-bottom: 5px; font-size: 0.9rem;">Selecciona tu foto *</label>
+                    <input type="file" id="c-foto-file" class="form-control-public" accept="image/*" required style="padding: 10px; background: #000; border: 1px solid #333; color: white; border-radius: 6px; width: 100%; box-sizing: border-box;">
+                </div>
+
+                <div class="form-group-public" style="margin-bottom: 5px;">
+                    <label style="color: #aaa; display: block; margin-bottom: 5px; font-size: 0.9rem;">Cuéntanos tu experiencia (Mín. 5 palabras) *</label>
+                    <textarea id="c-foto-comentario" class="form-control-public" rows="4" required placeholder="Ej: Pasamos una velada increíble, el servicio fue impecable y el Wagyu A5 sensacional..." style="width: 100%; padding: 12px; background: transparent; border: 1px solid #333; color: white; border-radius: 6px; box-sizing: border-box; resize: none;"></textarea>
+                </div>
+                
+                <div id="conteo-palabras" style="font-size: 0.8rem; color: #888; text-align: right; margin-bottom: 20px;">0 palabras</div>
+
+                <div class="modal-actions-public">
+                    <button type="button" onclick="cerrarModalClienteFoto()" class="btn-cancel-public">Cancelar</button>
+                    <button type="submit" class="btn-submit-public">Enviar Foto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-cliente-resena">
+        <div class="modal-content client-photo-modal" style="max-width: 500px;">
+            <h3 class="text-gold-gradient">Valora tu Experiencia</h3>
+            <p class="modal-subtitle">Tu opinión nos ayuda a mejorar cada día.</p>
+            
+            <form id="form-cliente-resena">
+                <div class="form-group-public" style="margin-bottom: 15px;">
+                    <label style="color: #aaa; display: block; margin-bottom: 5px; font-size: 0.9rem;">Tu Nombre *</label>
+                    <input type="text" id="c-resena-nombre" class="form-control-public" required style="padding: 10px; background: #000; border: 1px solid #333; color: white; border-radius: 6px; width: 100%; box-sizing: border-box;">
+                </div>
+
+                <div class="form-group-public" style="margin-bottom: 15px; text-align: center;">
+                    <label style="color: #aaa; display: block; margin-bottom: 10px; font-size: 0.9rem;">Calificación *</label>
+                    <div id="star-selector" style="font-size: 2.2rem; color: #c9a227; cursor: pointer; display: flex; justify-content: center; gap: 5px;">
+                        <i class="fas fa-star" data-val="1"></i>
+                        <i class="fas fa-star" data-val="2"></i>
+                        <i class="fas fa-star" data-val="3"></i>
+                        <i class="fas fa-star" data-val="4"></i>
+                        <i class="fas fa-star" data-val="5"></i>
+                    </div>
+                    <input type="hidden" id="c-resena-estrellas" value="5" required>
+                </div>
+
+                <div class="form-group-public" style="margin-bottom: 20px;">
+                    <label style="color: #aaa; display: block; margin-bottom: 5px; font-size: 0.9rem;">Tu Comentario *</label>
+                    <textarea id="c-resena-comentario" class="form-control-public" rows="4" required placeholder="Ej: La comida estuvo deliciosa y el servicio fue excelente..." style="width: 100%; padding: 12px; background: transparent; border: 1px solid #333; color: white; border-radius: 6px; box-sizing: border-box; resize: none;"></textarea>
+                </div>
+
+                <div class="modal-actions-public">
+                    <button type="button" onclick="cerrarModalClienteResena()" class="btn-cancel-public">Cancelar</button>
+                    <button type="submit" class="btn-submit-public">Enviar Reseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js?v=3"></script>
+    <script>
+        function toggleMenu() {
+            const wrapper = document.getElementById('menu-wrapper');
+            const btn = document.getElementById('btn-toggle-menu');
+            
+            if (wrapper.classList.contains('collapsed')) {
+                // Si está cerrado, lo abrimos
+                wrapper.classList.remove('collapsed');
+                // Le damos una altura gigante temporal para que quepan los 50 platos
+                wrapper.style.maxHeight = "10000px"; 
+                btn.innerText = "VER MENOS";
+            } else {
+                // Si está abierto, lo cerramos
+                wrapper.classList.add('collapsed');
+                wrapper.style.maxHeight = null; // Vuelve a los 850px del CSS
+                btn.innerText = "VER MENÚ COMPLETO";
+                
+                // Hace un pequeño scroll hacia arriba para volver a los filtros
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>             

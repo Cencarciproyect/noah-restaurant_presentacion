@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Noah</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="top-nav">
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Volver al sitio</a>
+        </div>
+        
+        <div class="admin-header">
+            <h1>Panel de <strong>Administración</strong></h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="cambiarTab('panel-menu', this)"><i class="fas fa-utensils"></i> Menú</button>
+            <button class="tab-btn" onclick="cambiarTab('panel-resenas', this)"><i class="far fa-star"></i> Reseñas</button>
+            <button class="tab-btn" onclick="cambiarTab('panel-galeria', this)"><i class="far fa-image"></i> Galería</button>
+        </div>
+
+        <div id="panel-menu" class="panel active">
+            <div class="content-header">
+                <h2>Platos del Menú</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-cancel" style="padding: 10px;" onclick="abrirModalCategorias()"><i class="fas fa-list"></i> Categorías</button>
+                    <button class="btn-gold" onclick="abrirModalMenu()"><i class="fas fa-plus"></i> Agregar Plato</button>
+                </div>
+            </div>
+            <div id="admin-menu-container"></div>
+        </div>
+
+        <div id="panel-resenas" class="panel">
+            <div class="content-header">
+                <h2>Reseñas</h2>
+                <button class="btn-gold" onclick="abrirModalResena()"><i class="fas fa-plus"></i> Agregar Reseña</button>
+            </div>
+            <div id="admin-resenas-container" class="menu-list"></div>
+        </div>
+
+        <div id="panel-galeria" class="panel">
+            <div class="content-header">
+                <h2>Galería</h2>
+                <button class="btn-gold" onclick="abrirModalGaleria()"><i class="fas fa-plus"></i> Agregar Imagen</button>
+            </div>
+            <div id="admin-galeria-container" class="admin-gallery-grid"></div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="modal-menu">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModalMenu()">&times;</button>
+            <h3 id="modal-title-menu">Nuevo Plato</h3>
+            <form id="form-plato">
+                <input type="hidden" id="p-id">
+                <div class="form-group"><label>Nombre *</label><input type="text" id="p-nombre" class="form-control" required></div>
+                <div class="form-group"><label>Descripción</label><textarea id="p-desc" class="form-control" rows="3" required></textarea></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Precio (RD$) *</label><input type="number" id="p-precio" class="form-control" required></div>
+                    <div class="form-group"><label>Categoría *</label>
+                        <select id="p-cat" class="form-control" required>
+                            </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>URL de imagen</label><input type="text" id="p-img" class="form-control" required></div>
+                <div class="toggles-row">
+                    <div class="toggle-wrapper"><label class="switch"><input type="checkbox" id="p-activo" checked><span class="slider"></span></label>Activo</div>
+                    <div class="toggle-wrapper"><label class="switch"><input type="checkbox" id="p-destacado"><span class="slider"></span></label>Destacado</div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModalMenu()">Cancelar</button>
+                    <button type="submit" class="btn-create" id="btn-submit-menu">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-categorias">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModalCategorias()">&times;</button>
+            <h3 style="color: var(--gold);">Gestionar Categorías</h3>
+            
+            <form id="form-categoria" style="display: flex; gap: 10px; margin-bottom: 25px;">
+                <input type="hidden" id="c-id">
+                <input type="hidden" id="c-codigo-viejo">
+                <input type="text" id="c-nombre" class="form-control" placeholder="Nombre (ej: Bebidas)" required style="flex: 1;">
+                <button type="submit" class="btn-gold" id="btn-submit-cat" style="padding: 0 20px;">Guardar</button>
+            </form>
+
+            <div id="lista-categorias-container" style="display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto;">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-resena">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModalResena()">&times;</button>
+            <h3>Nueva Reseña</h3>
+            <form id="form-resena">
+                <div class="form-group"><label>Nombre del Cliente *</label><input type="text" id="r-nombre" class="form-control" required></div>
+                <div class="form-group"><label>Calificación (1 al 5) *</label><input type="number" id="r-estrellas" class="form-control" min="1" max="5" value="5" required></div>
+                <div class="form-group"><label>Comentario *</label><textarea id="r-comentario" class="form-control" rows="3" required></textarea></div>
+                <div class="form-group"><label>URL de Foto de Perfil (Opcional)</label><input type="text" id="r-img" class="form-control"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModalResena()">Cancelar</button>
+                    <button type="submit" class="btn-create">Agregar Reseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-galeria">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModalGaleria()">&times;</button>
+            <h3>Agregar a Galería</h3>
+            <form id="form-galeria">
+                <div class="form-group"><label>URL de la Imagen *</label><input type="text" id="g-img" class="form-control" placeholder="https://..." required></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModalGaleria()">Cancelar</button>
+                    <button type="submit" class="btn-create">Agregar Imagen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

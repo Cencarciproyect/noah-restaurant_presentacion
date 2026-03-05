@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    margin: 0; font-family: 'Inter', sans-serif;
+    background-color: #050505; color: #fff;
+}
+
+.emp-container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+.emp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid #222; padding-bottom: 20px; }
+.emp-header h1 { margin: 0; font-weight: 300; color: #c9a227; }
+.emp-header h1 strong { font-weight: 700; color: white; }
+.btn-logout { background: transparent; border: 1px solid #555; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+.btn-logout:hover { border-color: #c9a227; color: #c9a227; }
+
+/* Grid de Reservas */
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+/* Tarjeta de Reserva */
+.res-card { background: #111; border: 1px solid #333; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; transition: 0.3s; }
+.res-card:hover { border-color: #c9a227; transform: translateY(-3px); }
+
+.res-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+.res-name { font-size: 1.2rem; font-weight: 600; margin: 0; }
+.res-zone { font-size: 0.8rem; background: #222; padding: 4px 8px; border-radius: 4px; color: #aaa; text-transform: uppercase; letter-spacing: 1px;}
+
+.res-details { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; color: #ddd; font-size: 0.95rem; }
+.res-details i { color: #c9a227; width: 20px; text-align: center; margin-right: 8px; }
+
+/* Etiquetas de Estado */
+.badge { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-align: center; margin-bottom: 15px;}
+.badge.pendiente { background: rgba(241, 196, 15, 0.2); color: #f1c40f; border: 1px solid #f1c40f; }
+.badge.completada { background: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
+.badge.cancelada { background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
+
+/* Selector de acciones */
+.action-select { width: 100%; background: #000; color: white; border: 1px solid #444; padding: 10px; border-radius: 6px; margin-top: auto; font-family: 'Inter', sans-serif; cursor: pointer;}
+.action-select:focus { outline: none; border-color: #c9a227; }
+
+/* =========================================
+   SECCIONES DE ESTADOS (NUEVO)
+   ========================================= */
+.status-section { margin-bottom: 40px; }
+.status-title { 
+    font-weight: 400; 
+    font-size: 1.2rem; 
+    margin-bottom: 15px; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    border-bottom: 1px solid #333; 
+    padding-bottom: 10px;
+}
+.text-warning { color: #f1c40f; }
+.text-success { color: #2ecc71; }
+.text-danger { color: #e74c3c; }
+.empty-msg { color: #555; font-style: italic; grid-column: 1 / -1; margin-top: 0; }
